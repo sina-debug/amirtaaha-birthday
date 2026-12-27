@@ -12,6 +12,7 @@ body {
   justify-content: center;
   align-items: center;
   padding: 20px;
+  overflow-x: hidden;
 }
 
 .card {
@@ -19,23 +20,23 @@ body {
   border: 3px solid #4da6ff;
   border-radius: 24px;
   padding: 32px 24px;
-  max-width: 420px;
+  max-width: 440px;
   width: 100%;
   text-align: center;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(77, 166, 255, 0.2);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(77, 166, 255, 0.25);
   position: relative;
   overflow: hidden;
 }
 
-.card::before {
-  content: '';
+/* خطوط زمین فوتسال در پس‌زمینه */
+.field-lines {
   position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  background: radial-gradient(circle, rgba(77, 166, 255, 0.08) 0%, transparent 70%);
+  inset: 0;
   pointer-events: none;
+  opacity: 0.08;
+  background-image:
+    linear-gradient(90deg, transparent 49%, #fff 49%, #fff 51%, transparent 51%),
+    radial-gradient(circle at 50% 50%, transparent 29%, #fff 30%, #fff 31%, transparent 32%);
 }
 
 .top-bar {
@@ -44,6 +45,27 @@ body {
   gap: 16px;
   font-size: 28px;
   margin-bottom: 12px;
+  position: relative;
+}
+
+.emoji.spin {
+  display: inline-block;
+  animation: spin 3s linear infinite;
+}
+
+.emoji.bounce {
+  display: inline-block;
+  animation: bounce 1.5s ease-in-out infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
 }
 
 .name {
@@ -51,24 +73,27 @@ body {
   font-size: 28px;
   font-weight: 800;
   margin-bottom: 4px;
-  text-shadow: 0 2px 10px rgba(77, 166, 255, 0.5);
+  text-shadow: 0 2px 10px rgba(77, 166, 255, 0.6);
+  position: relative;
 }
 
 .age {
-  color: #4da6ff;
+  color: #ffd93d;
   font-size: 20px;
   font-weight: 700;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
+  position: relative;
 }
 
 .photo-box {
-  width: 160px;
-  height: 160px;
-  margin: 0 auto 24px;
+  width: 150px;
+  height: 150px;
+  margin: 0 auto 16px;
   border-radius: 50%;
   border: 4px solid #4da6ff;
   overflow: hidden;
-  box-shadow: 0 0 30px rgba(77, 166, 255, 0.5);
+  box-shadow: 0 0 30px rgba(77, 166, 255, 0.6);
+  position: relative;
 }
 
 .photo {
@@ -77,11 +102,25 @@ body {
   object-fit: cover;
 }
 
+.invite-text {
+  color: #e6f0ff;
+  font-size: 16px;
+  line-height: 1.9;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.invite-text strong {
+  color: #ffd93d;
+}
+
 .info {
   background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(77, 166, 255, 0.25);
   border-radius: 16px;
   padding: 16px;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
+  position: relative;
 }
 
 .info-row {
@@ -106,29 +145,44 @@ body {
   color: #ffffff;
   font-size: 15px;
   font-weight: 500;
-  line-height: 1.6;
+  line-height: 1.7;
 }
 
-.nav-btn {
+.btn-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+}
+
+.nav-btn, .rsvp-btn {
   display: inline-block;
-  background: linear-gradient(135deg, #4da6ff, #2d7dd2);
   color: #ffffff;
   text-decoration: none;
-  padding: 14px 32px;
+  padding: 14px 28px;
   border-radius: 50px;
   font-size: 16px;
   font-weight: 700;
-  box-shadow: 0 6px 20px rgba(77, 166, 255, 0.4);
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.nav-btn:hover {
+.nav-btn {
+  background: linear-gradient(135deg, #4da6ff, #2d7dd2);
+  box-shadow: 0 6px 20px rgba(77, 166, 255, 0.5);
+}
+
+.rsvp-btn {
+  background: linear-gradient(135deg, #25d366, #128c7e);
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+}
+
+.nav-btn:hover, .rsvp-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 30px rgba(77, 166, 255, 0.6);
 }
 
 .hint {
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.55);
   font-size: 12px;
   margin-top: 16px;
+  position: relative;
 }
