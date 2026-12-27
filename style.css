@@ -28,12 +28,11 @@ body {
   overflow: hidden;
 }
 
-/* خطوط زمین فوتسال در پس‌زمینه */
 .field-lines {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.08;
+  opacity: 0.07;
   background-image:
     linear-gradient(90deg, transparent 49%, #fff 49%, #fff 51%, transparent 51%),
     radial-gradient(circle at 50% 50%, transparent 29%, #fff 30%, #fff 31%, transparent 32%);
@@ -46,6 +45,7 @@ body {
   font-size: 28px;
   margin-bottom: 12px;
   position: relative;
+  z-index: 2;
 }
 
 .emoji.spin {
@@ -75,6 +75,7 @@ body {
   margin-bottom: 4px;
   text-shadow: 0 2px 10px rgba(77, 166, 255, 0.6);
   position: relative;
+  z-index: 2;
 }
 
 .age {
@@ -83,6 +84,7 @@ body {
   font-weight: 700;
   margin-bottom: 16px;
   position: relative;
+  z-index: 2;
 }
 
 .photo-box {
@@ -94,6 +96,7 @@ body {
   overflow: hidden;
   box-shadow: 0 0 30px rgba(77, 166, 255, 0.6);
   position: relative;
+  z-index: 2;
 }
 
 .photo {
@@ -108,6 +111,7 @@ body {
   line-height: 1.9;
   margin-bottom: 20px;
   position: relative;
+  z-index: 2;
 }
 
 .invite-text strong {
@@ -121,6 +125,7 @@ body {
   padding: 16px;
   margin-bottom: 20px;
   position: relative;
+  z-index: 2;
 }
 
 .info-row {
@@ -153,31 +158,25 @@ body {
   flex-direction: column;
   gap: 10px;
   position: relative;
+  z-index: 2;
 }
 
-.nav-btn, .rsvp-btn {
+.nav-btn {
   display: inline-block;
+  background: linear-gradient(135deg, #4da6ff, #2d7dd2);
   color: #ffffff;
   text-decoration: none;
   padding: 14px 28px;
   border-radius: 50px;
   font-size: 16px;
   font-weight: 700;
+  box-shadow: 0 6px 20px rgba(77, 166, 255, 0.5);
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.nav-btn {
-  background: linear-gradient(135deg, #4da6ff, #2d7dd2);
-  box-shadow: 0 6px 20px rgba(77, 166, 255, 0.5);
-}
-
-.rsvp-btn {
-  background: linear-gradient(135deg, #25d366, #128c7e);
-  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
-}
-
-.nav-btn:hover, .rsvp-btn:hover {
+.nav-btn:hover {
   transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(77, 166, 255, 0.7);
 }
 
 .hint {
@@ -185,4 +184,5 @@ body {
   font-size: 12px;
   margin-top: 16px;
   position: relative;
+  z-index: 2;
 }
